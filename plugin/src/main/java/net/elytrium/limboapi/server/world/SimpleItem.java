@@ -18,7 +18,7 @@
 package net.elytrium.limboapi.server.world;
 
 import com.google.gson.Gson;
-import com.google.gson.internal.LinkedTreeMap;
+import com.google.gson.reflect.TypeToken;
 import com.velocitypowered.api.network.ProtocolVersion;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -76,32 +76,32 @@ public class SimpleItem implements VirtualItem {
 
   @SuppressWarnings("unchecked")
   public static void init() {
-    LinkedTreeMap<String, LinkedTreeMap<String, String>> itemsMapping = GSON.fromJson(
+    Map<String, Map<String, String>> itemsMapping = GSON.fromJson(
         new InputStreamReader(
             Objects.requireNonNull(LimboAPI.class.getResourceAsStream("/mapping/items_mapping.json")), StandardCharsets.UTF_8
         ),
-        LinkedTreeMap.class
+        new TypeToken<Map<String, Map<String, String>>>() { }.getType()
     );
 
-    LinkedTreeMap<String, String> modernItems = GSON.fromJson(
+    Map<String, String> modernItems = GSON.fromJson(
         new InputStreamReader(
             Objects.requireNonNull(LimboAPI.class.getResourceAsStream("/mapping/items.json")), StandardCharsets.UTF_8
         ),
-        LinkedTreeMap.class
+        new TypeToken<Map<String, String>>() { }.getType()
     );
 
-    LinkedTreeMap<String, String> legacyItems = GSON.fromJson(
+    Map<String, String> legacyItems = GSON.fromJson(
         new InputStreamReader(
             Objects.requireNonNull(LimboAPI.class.getResourceAsStream("/mapping/legacyitems.json")), StandardCharsets.UTF_8
         ),
-        LinkedTreeMap.class
+        new TypeToken<Map<String, String>>() { }.getType()
     );
 
-    LinkedTreeMap<String, String> modernIdRemap = GSON.fromJson(
+    Map<String, String> modernIdRemap = GSON.fromJson(
         new InputStreamReader(
             Objects.requireNonNull(LimboAPI.class.getResourceAsStream("/mapping/modern_item_id_remap.json")), StandardCharsets.UTF_8
         ),
-        LinkedTreeMap.class
+        new TypeToken<Map<String, String>>() { }.getType()
     );
 
     modernItems.forEach((modernId, modernProtocolId) -> {
